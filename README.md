@@ -31,7 +31,7 @@ chain and timestamps (see `index.schema.json`). A folder whose book has a `Vesti
 `AddressManager` (vesting deployed before the network's registry, as in `tge/`) is listed under
 `vestingDeployments` instead of `deployments`, so it never becomes the default of a UI that needs
 an AddressManager; only the vesting UI reads it. It is rebuilt by the "Rebuild deployment index"
-workflow on every push to `main`; to refresh it locally run `node scripts/build-index.mjs`.
+workflow on every push to `main`; to refresh it locally run `node .github/scripts/build-index.mjs`.
 
 The UIs read it from
 `https://raw.githubusercontent.com/genlayerlabs/genlayer-networks/main/index.json`:
@@ -46,8 +46,11 @@ most recently, so a new deployment becomes the default as soon as its folder lan
 
 ## Adding a deployment
 
+The repository root holds only deployment folders (plus files): the UIs list the root's folders as
+deployments. Tooling lives under `.github/` (the index builder is `.github/scripts/build-index.mjs`).
+
 1. Create `<name>/` with `testnet_deployments.json`, `COMMIT` and, when available, `abi/` and a
    `README.md`. Folder names are lowercase with dashes; the selector label is derived from them
    (`bradbury-phase-2` reads "Bradbury Phase 2").
-2. Run `node scripts/build-index.mjs` and commit `index.json` with the folder (the workflow would
+2. Run `node .github/scripts/build-index.mjs` and commit `index.json` with the folder (the workflow would
    otherwise add a second commit).
