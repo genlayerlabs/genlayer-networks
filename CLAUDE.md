@@ -10,7 +10,7 @@ This repository holds deployment configurations for GenLayer networks across dif
 - **Bradbury** - Phase 1 on the zkSync OS testnet (`bradbury/`); Phase 2 on the Orbit rollup, chain 4221 (`bradbury-phase-2/`); Phase 3, its replacement on the same rollup (`bradbury-phase-3/`)
 - **Clarke** - Public testnet on the Orbit rollup, chain 4221 (`clarke/`)
 - **Phantom Bradbury** - Private Clarke-code network on the Orbit rollup (`phantom-bradbury/`, rehearsal in `pre-phantom-bradbury/`)
-- **TGE** - Token-launch vesting grants on GenLayer Chain, chain 42424242 (`tge/`): VestingFactory only, no AddressManager yet
+- **Mainnet** - GenLayer Chain, chain 42424242 (`mainnet/`): the token-launch vesting grants; VestingFactory only, no AddressManager yet
 
 The repository manages:
 - Network deployment configurations and scripts
