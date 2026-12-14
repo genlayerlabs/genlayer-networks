@@ -1,6 +1,6 @@
-# deployment_tge
+# deployment_mainnet
 
-The token-launch vesting grants on GenLayer Chain (chain id 42424242, native GEN). Only the
+GenLayer Chain mainnet (chain id 42424242, native GEN). It holds the token-launch vesting grants. Only the
 vesting stack exists on this chain so far: there is no AddressManager and no Staking, so the
 book holds the VestingFactory alone and the folder is listed under `vestingDeployments` in
 `index.json`, not under `deployments`. The vesting UI shows these grants read-only.

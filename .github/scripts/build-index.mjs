@@ -86,13 +86,11 @@ const entries = folders.map((name) => {
   if (!ADDRESS.test(address)) throw new Error(`${book}: ${info.kind === "full" ? "AddressManager" : "VestingFactory"} is not an address`);
   const created = isoUtc(git("log", "--diff-filter=A", "--format=%ct", "--reverse", "--", book).split("\n")[0]);
   const updated = isoUtc(git("log", "-1", "--format=%ct", "--", name));
-  const labelFile = join(root, name, "LABEL");
-  const customLabel = existsSync(labelFile) ? readFileSync(labelFile, "utf8").trim() : "";
   const commitFile = join(root, name, "COMMIT");
   const commit = existsSync(commitFile) ? readFileSync(commitFile, "utf8").trim() : null;
   const entry = {
     name,
-    label: customLabel || label(name),
+    label: label(name),
     path: name,
     book,
     abi: existsSync(join(root, name, "abi")) ? `${name}/abi` : null,
