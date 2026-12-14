@@ -9,13 +9,15 @@
 // reads; such a folder must name its chain in chain.json. Any folder may carry
 // chain.json; without one, `chain` is null and the UIs keep their own default.
 //
-//   node scripts/build-index.mjs            # writes index.json
-//   node scripts/build-index.mjs --check    # exits 1 when index.json is stale
+//   node .github/scripts/build-index.mjs            # writes index.json
+//   node .github/scripts/build-index.mjs --check    # exits 1 when index.json is stale
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const root = join(new URL(".", import.meta.url).pathname, "..");
+// The script lives in .github/scripts/ so that the repository root holds only
+// deployment folders: the UIs list the root's folders as deployments.
+const root = join(new URL(".", import.meta.url).pathname, "..", "..");
 const BOOK = "testnet_deployments.json";
 
 function git(...args) {
@@ -127,7 +129,7 @@ if (process.argv.includes("--check")) {
     JSON.stringify(current.deployments) === JSON.stringify(index.deployments) &&
     JSON.stringify(current.vestingDeployments ?? []) === JSON.stringify(index.vestingDeployments);
   if (!same) {
-    console.error("index.json is stale: run `node scripts/build-index.mjs`");
+    console.error("index.json is stale: run `node .github/scripts/build-index.mjs`");
     process.exit(1);
   }
   console.log("index.json is up to date");
