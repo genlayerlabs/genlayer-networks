@@ -21,6 +21,9 @@ Each folder holds:
 - `COMMIT`: the genlayer-consensus commit the deployment was built from.
 - `abi/`: the Hardhat artifacts of the deployed contracts, when kept.
 - `README.md`: key addresses, parameters and custody notes (newer folders).
+- `vesting-cache.json` (optional): every grant of the folder's VestingFactory, read at one block, which the
+  vesting UI shows on a first visit before reading the chain. Written by
+  `scripts/build-vesting-cache.mjs` in genlayer-consensus-vesting.
 - `chain.json` (optional): `{ chainId, name, rpcUrl, explorerUrl }` of the chain the deployment
   lives on. Required for a vesting-only folder; without it the UIs use their own default chain.
 
