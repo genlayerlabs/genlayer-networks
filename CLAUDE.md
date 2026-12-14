@@ -21,7 +21,7 @@ The repository manages:
 ## Layout
 
 One folder per deployment: `testnet_deployments.json` (the book), `COMMIT` (genlayer-consensus
-commit), optional `abi/`, `README.md` and `chain.json`. A book without an AddressManager but with a
+commit), optional `abi/`, `README.md`, `chain.json` and `LABEL` (selector label). A book without an AddressManager but with a
 VestingFactory is indexed under `vestingDeployments` and needs `chain.json`. `index.json` lists the folders newest first and is
 rebuilt by `.github/workflows/index.yml` on every push to `main` (`node .github/scripts/build-index.mjs`
 locally). The monitor, vesting and governance UIs read `index.json` and the books from

@@ -21,6 +21,8 @@ Each folder holds:
 - `COMMIT`: the genlayer-consensus commit the deployment was built from.
 - `abi/`: the Hardhat artifacts of the deployed contracts, when kept.
 - `README.md`: key addresses, parameters and custody notes (newer folders).
+- `LABEL` (optional): the selector label, when the one derived from the folder name does not fit
+  (`tge/` reads "TGE MainNet").
 - `chain.json` (optional): `{ chainId, name, rpcUrl, explorerUrl }` of the chain the deployment
   lives on. Required for a vesting-only folder; without it the UIs use their own default chain.
 
@@ -51,6 +53,6 @@ deployments. Tooling lives under `.github/` (the index builder is `.github/scrip
 
 1. Create `<name>/` with `testnet_deployments.json`, `COMMIT` and, when available, `abi/` and a
    `README.md`. Folder names are lowercase with dashes; the selector label is derived from them
-   (`bradbury-phase-2` reads "Bradbury Phase 2").
+   (`bradbury-phase-2` reads "Bradbury Phase 2"); a `LABEL` file overrides it.
 2. Run `node .github/scripts/build-index.mjs` and commit `index.json` with the folder (the workflow would
    otherwise add a second commit).
