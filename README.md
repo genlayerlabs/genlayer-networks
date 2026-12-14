@@ -12,6 +12,7 @@ deployment:
 | `pre-phantom-bradbury/` | Bradbury rollup (Orbit, chain 4221), rehearsal | `pre_deployment_phantom_bradbury` |
 | `bradbury/` | zkSync OS testnet (Bradbury Phase 1) | `deployment_bradbury` |
 | `asimov/` | zkSync OS testnet | `deployment_asimov_phase5` |
+| `tge/` | GenLayer Chain (chain 42424242), vesting grants only | `deployment_tge` |
 
 Each folder holds:
 
@@ -20,11 +21,16 @@ Each folder holds:
 - `COMMIT`: the genlayer-consensus commit the deployment was built from.
 - `abi/`: the Hardhat artifacts of the deployed contracts, when kept.
 - `README.md`: key addresses, parameters and custody notes (newer folders).
+- `chain.json` (optional): `{ chainId, name, rpcUrl, explorerUrl }` of the chain the deployment
+  lives on. Required for a vesting-only folder; without it the UIs use their own default chain.
 
 ## index.json
 
-`index.json` lists every folder, newest first, with its network key, deployment set, AddressManager
-and timestamps (see `index.schema.json`). It is rebuilt by the "Rebuild deployment index"
+`index.json` lists every folder, newest first, with its network key, deployment set, AddressManager,
+chain and timestamps (see `index.schema.json`). A folder whose book has a `VestingFactory` but no
+`AddressManager` (vesting deployed before the network's registry, as in `tge/`) is listed under
+`vestingDeployments` instead of `deployments`, so it never becomes the default of a UI that needs
+an AddressManager; only the vesting UI reads it. It is rebuilt by the "Rebuild deployment index"
 workflow on every push to `main`; to refresh it locally run `node scripts/build-index.mjs`.
 
 The UIs read it from
