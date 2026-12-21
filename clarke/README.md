@@ -11,16 +11,20 @@ Phantom Bradbury, so the networks are told apart by contract address.
   and do not touch the contracts.
 - The same release also carries the Bradbury Phase 3 book. Its ABIs only add to `v0.6.0`, so they
   serve Bradbury Phase 3 too; Bradbury Phase 3 itself still runs the contracts deployed from `v0.6.0`.
-- Governance stack deployed with the production windows. The vesting stack is deployed by the
-  pipeline, without schedules.
+- Upgraded in place on 2026-12-21 to the `v0.6-dev` build
+  `genlayerlabs/genlayer-consensus@0ed6f366460e6e62e80909b849e05aa8e03b8c8d` (PR #2208); its contracts
+  equal those of `0315dc364`, the build Bradbury Phase 3 runs. Every proxy address is unchanged; see
+  "Upgrade of 2026-12-21" below.
+- Governance stack deployed with the production windows, not activated. The vesting stack is
+  deployed by the pipeline, without schedules.
 
 Files:
 
 - `testnet_deployments.json`: the deployment book, key `genlayerOrbitTestnet.deployment_clarke`
   (also committed in genlayer-consensus at `deployments/clarke.json`).
-- `abi/`: Hardhat artifacts of the deployed contracts, from the deployment build, plus
+- `abi/`: Hardhat artifacts of the deployed contracts, from the build of `COMMIT`, plus
   `DeepthoughtReserve`, which the reserve address is upgraded to later.
-- `COMMIT`: the release commit.
+- `COMMIT`: the commit the network runs since the upgrade of 2026-12-21.
 - The OpenZeppelin upgrade manifest is in genlayer-consensus at `.openzeppelin-evm-clarke/`.
 
 ## Key addresses
@@ -80,6 +84,33 @@ lock and no Foundation. Its owner upgrades the same address to `DeepthoughtReser
   artifacts locally.
 - Read on 2026-11-26: the L1 acknowledgement of the first inflation delivery was not yet executed
   (`confirmedInflationEpoch` 0, `lastInflationEpoch` 15).
+
+## Upgrade of 2026-12-21
+
+The `v0.6-dev` rollout of genlayer-consensus ran on this deployment, without a pause. The libraries
+went out on 2026-12-18 and the remaining stages on 2026-12-21. No proxy, factory or beacon address
+changed.
+
+| Stage | What changed |
+| --- | --- |
+| Libraries | eleven redeployed: `SanctionBanSizing` (new), `IdlenessCrankKernel`, `TerminalRoundKernel`, `FeeAppealHelpers`, `FeeClassificationHelpers`, `DelegatorUtils`, `ValidatorPrimeUtils`, `GovernanceVotingPowerLib`, `GovernanceVotingLib`, `GovernancePostVoteLib`, `GovernanceSettlementLib` |
+| Proxies | new implementation behind 16: `RoundsStorage`, `FeesRecorder`, `FeeManager`, `FeesProcessor`, `ContributionLedger`, `TransactionFeesManager`, `Queues`, `Appeals`, `RoundsVoting`, `ProposalPhase`, `IdlenessCrank`, `VestingFactory`, `ValidatorWalletFactory`, `GovernanceVotingPower`, `GovernanceVoting`, `GovernanceCouncilElections` |
+| Staking | new router implementation; facet `StakingValidators` redeployed and its 29 selectors re-registered |
+| Vesting | the beacon serves a new blueprint, `0x73738351D544440dD4B9d14d2A3040519ac41e10` |
+| Voting power | every (account, validator) pair synchronized into `GovernanceVotingPower`: 143 pairs, 128 validators and 15 delegations; the ledger equals `Staking` for each |
+
+Interface changes a client may meet: `TransactionFeesManager.withdrawBonds` is gone, and
+`proposeReceipt` refuses a processing block equal to the current rollup block.
+`GovernanceVotingPower.pairUncredited` and `RoundsStorage.getLiveResult` are new.
+
+`GovernanceVotingPower` grew its storage struct by eight members taken from its gap (slots 29 to
+36, empty before the upgrade). Governance stays off: ownership did not move and no proposal exists.
+
+Checked on 2026-12-21: each of the 16 proxies, the staking router, the 29 routes and the beacon read
+the implementations in the book, and nothing else changed against a snapshot taken before the run;
+every new implementation, the staking router, the facet and the blueprint are exact source matches
+on the explorer. The four governance libraries are not verified yet, and the protocol code
+attestation has not been regenerated since the upgrade.
 
 ## Custody
 
